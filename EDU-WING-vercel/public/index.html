@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKT행복날개어린이집 교직원 교육 관리 시스템</title>
+<style>
+:root{--m:#548F70;--bg:#F8F9F5;--c:#fff;--s:#EAF4ED;--t:#26352D;--b:#dbe5dd;--w:#b4452f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--m:#6fb08c;--bg:#17201b;--c:#212d26;--s:#2a3a31;--t:#e8efe9;--b:#34443a;--w:#e8836e;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.6 Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif}
+h2{margin:0 0 14px;font-size:20px}h3{margin:0 0 10px;font-size:16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--c);border-bottom:1px solid var(--b)}
+.logo{font-weight:800;color:var(--m);font-size:18px}.ban{background:var(--s);font-size:12.5px;padding:6px 20px}
+.wrap{display:flex;min-height:calc(100vh - 90px)}
+nav{width:200px;padding:16px 12px;background:var(--c);border-right:1px solid var(--b)}
+nav button{display:block;width:100%;text-align:left;padding:10px 12px;margin-bottom:4px;border:0;border-radius:10px;background:none;color:var(--t);font:inherit;cursor:pointer}
+nav button.on{background:var(--s);color:var(--m);font-weight:700}
+main{flex:1;padding:20px;min-width:0;max-width:1100px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(38,53,45,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.grid .card{margin:0}.num{font-size:26px;font-weight:800;color:var(--m)}.sm{font-size:12.5px;opacity:.8}
+.btn{border:1px solid var(--m);background:var(--m);color:#fff;border-radius:9px;padding:7px 13px;font:inherit;cursor:pointer;margin:2px}
+.btn.g{background:none;color:var(--m)}.btn.d{background:none;border-color:var(--w);color:var(--w)}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--b);border-radius:9px;background:var(--bg);color:var(--t);font:inherit}
+textarea{min-height:80px}label{display:block;margin:10px 0 3px;font-weight:600;font-size:13.5px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}th{background:var(--s);white-space:nowrap}
+.bd{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--s);font-size:12.5px;white-space:nowrap}
+.bd.ok{background:var(--m);color:#fff}.bd.no{background:var(--w);color:#fff}
+.bar{height:10px;background:var(--s);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--m)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.row>*{flex:1;min-width:130px}.row .btn{flex:0 0 auto}
+.mb{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+.md{background:var(--c);border-radius:16px;padding:20px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
+.er{color:var(--w);min-height:20px;margin:8px 0 0}.ft{text-align:right}
+#t{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--m);color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:99}
+.start{max-width:520px;margin:8vh auto;text-align:center;padding:0 16px}.start .logo{font-size:28px;line-height:1.3}
+.chk{display:inline-block;margin:3px 10px 3px 0;font-weight:400}.chk input{width:auto}
+.wk{position:relative}.cal7{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--b);height:100%}.cal7>div{background:var(--c);padding:3px;font-size:12px;overflow:hidden}.wk .ev{position:absolute;margin:0;height:17px;line-height:16px;z-index:2}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--b);border:1px solid var(--b)}.cal .d{background:var(--c);min-height:84px;padding:3px;font-size:12px;overflow:hidden}.ev{font-size:11px;border-radius:5px;padding:1px 4px;margin-top:2px;background:var(--m);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.ev.f{background:var(--s);color:var(--t);border:1px solid var(--m)}
+@media(max-width:800px){.cal .d{min-height:60px;font-size:10px}.wrap{display:block}nav{position:fixed;bottom:0;left:0;right:0;width:auto;display:flex;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--b);border-right:0;z-index:10}nav button{white-space:nowrap;width:auto;margin:0 2px}main{padding:14px 14px 80px}}
+</style></head><body>
+<div id="app"></div><div id="m"></div><div id="t"></div>
+<script>
+const K='edu-wing-v2',CATS=['법정필수교육','안전인정교육','재단 교육','직무교육','기타 교육'],METH=['집합','온라인','혼합'],POS=['원장','주임교사','보육교사','보조교사','기타교직원'];
+const $=s=>document.querySelector(s),off=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10),today=()=>off(0);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=p=>p+crypto.randomUUID();
+function seed(){
+ const profiles=[['p0','박지현','교무실','주임교사','관리자']].concat(['이서연|해님반','김민지|별님반','최수아|달님반','정하윤|꽃님반','오지우|나무반','한예린|구름반'].map((s,i)=>['p'+(i+1),...s.split('|'),'보육교사','교직원'])).map(([id,name,classroom,position,role])=>({id,name,classroom,position,role,active:true}));
+ const C=[['아동학대 예방교육',0,-60,1,'온라인','예시교육원A',1],['응급처치 및 심폐소생술',0,-45,4,'집합','예시교육원B',1],['개인정보 보호교육',0,-30,1,'온라인','예시교육원A',0],['영유아 안전교육',0,-20,2,'온라인','예시교육원C',1],['장애인식 개선교육',0,-10,1,'온라인','예시교육원A',0],['놀이중심 보육과정 연수',2,5,6,'집합','예시재단',1],['교사 상호작용 교육',2,12,3,'혼합','예시재단',1],['부모상담 역량 강화교육',2,25,3,'집합','예시재단',1]];
+ const courses=C.map((c,i)=>({id:'c'+i,title:c[0],category:CATS[c[1]],date:off(c[2]),hours:c[3],method:c[4],provider:c[5],reportRequired:!!c[6],createdAt:off(c[2]-20)+'T09:00'}));
+ const assignments=[],reports=[];let k=0;
+ courses.forEach((c,i)=>profiles.slice(1).forEach((p,j)=>{
+  const st=i<5?['승인','승인','검토 대기','미제출','보완 요청'][(i+j)%5]:'미제출',done=st!='미제출';
+  const a={id:uid('a'),courseId:c.id,userId:p.id,completionDate:done?c.date:'',completedHours:done?c.hours:'',completionStatus:st,reviewComment:st=='보완 요청'?'이수 시간을 확인해 주세요.':'',reviewedAt:''};
+  assignments.push(a);
+  if(c.reportRequired&&(st=='승인'||st=='검토 대기')){const rs=['승인 완료','검토 대기','작성 중'][k++%3];reports.push({id:uid('r'),assignmentId:a.id,userId:p.id,content:'시연용 예시 내용입니다.',learning:'시연용 예시 내용입니다.',applicationPlan:'시연용 예시 내용입니다.',status:rs,reviewComment:'',submittedAt:rs=='작성 중'?'':c.date,reviewedAt:''})}
+ }));
+ return {profiles,courses,assignments,reports};
+}
+let D,S={uid:null,view:'home',q:'',cat:'',rf:'',hu:'',hy:''},MB=[];
+D={profiles:[],courses:[],assignments:[],reports:[]};
+
+const COL=['profiles','courses','assignments','reports'];
+let SY={},LD={},ST='서버 연결 중…',busy=false,ready=false,failed=false,authenticated=false;
+const js=o=>JSON.stringify(o,Object.keys(o).sort());
+function snap(){SY={};COL.forEach(k=>{SY[k]={};D[k].forEach(x=>SY[k][x.id]=js(x))})}
+function diff(){const ops=[];COL.forEach(k=>{const cur=new Set();D[k].forEach(x=>{cur.add(x.id);if(SY[k]?.[x.id]!==js(x))ops.push({action:'save',table:k,id:x.id,data:JSON.parse(JSON.stringify(x))})});Object.keys(SY[k]||{}).forEach(id=>{if(!cur.has(id))ops.push({action:'delete',table:k,id})})});return ops}
+async function call(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});let j;try{j=await r.json()}catch{throw Error('서버 응답을 확인할 수 없습니다.')}if(!r.ok||!j.ok)throw Error(j.message||'요청 실패');return j}
+function gate(message=''){document.querySelector('#app').innerHTML=`<div class="start"><div class="logo">SKT행복날개어린이집<br>교직원 교육 관리 시스템</div><div class="card"><form id="login"><label>시연용 접속 비밀번호</label><input id="pw" type="password" required autocomplete="current-password"><button class="btn" type="submit">접속</button></form><p class="er">${esc(message)}</p><p class="sm">공유 테스트 전용입니다. 실제 교직원 개인정보를 입력하지 마세요.</p></div></div>`;document.querySelector('#login').onsubmit=async e=>{e.preventDefault();try{await call('/api/auth',{action:'login',password:document.querySelector('#pw').value});authenticated=true;render();await conn()}catch(e){gate(e.message)}}}
+async function conn(){if(!authenticated||busy||failed||document.querySelector('#m').innerHTML||document.activeElement?.matches('input,textarea,select'))return;busy=true;try{const j=await call('/api/database',{action:'getAll'});COL.forEach(k=>{D[k]=j.data[k]||[];LD[k]=1});snap();ready=true;ST='🟢 구글시트 연동 중 · 30초마다 갱신';render()}catch(e){ST='⚠ '+esc(e.message);if(!ready)render();else toast(e.message)}finally{busy=false}}
+async function save(){if(!ready||busy){toast('서버 연결을 확인해 주세요.');return}busy=true;failed=false;ST='저장 중…';render();try{for(const op of diff()){await call('/api/database',op);if(op.action==='save')SY[op.table][op.id]=js(op.data);else delete SY[op.table][op.id]}ST='🟢 저장 완료 · 구글시트 연동';render();toast('서버에 저장되었습니다.')}catch(e){failed=true;ST='⚠ 저장 실패: '+esc(e.message);render();toast('저장 실패 — 재시도 버튼을 이용하세요.')}finally{busy=false;render()}}
+const seedDB=()=>{if(!ready||busy||COL.some(k=>D[k].length))return;D=seed();save()};
+const oldData=()=>null;
+const importOld=()=>{};
+async function signOut(){if(busy||failed){toast('저장을 먼저 완료해 주세요.');return}await call('/api/auth',{action:'logout'});location.reload()}
+window.addEventListener('beforeunload',e=>{if(busy||failed){e.preventDefault();e.returnValue=''}});
+async function boot(){try{await call('/api/auth',{action:'status'});authenticated=true;render();await conn()}catch{gate()}}
+setInterval(()=>{if(authenticated&&!failed)conn()},30000);
+const me=()=>D.profiles.find(p=>p.id==S.uid),isA=()=>me().role=='관리자';
+const U=id=>D.profiles.find(p=>p.id==id)||{name:'(삭제됨)'},Cs=id=>D.courses.find(c=>c.id==id)||{title:'(삭제됨)'};
+const repOf=a=>D.reports.find(r=>r.assignmentId==a.id)||D.reports.find(r=>r.attendees&&r.attendees.includes(a.userId)&&(D.assignments.find(x=>x.id==r.assignmentId)||{}).courseId==a.courseId);
+const who=r=>[r.userId,...(r.attendees||[]).filter(u=>u!=r.userId)].map(u=>U(u).name).join(', ');
+const tm=c=>c.startTime?c.startTime+'~'+c.endTime:c.hours?c.hours+'h':'-';
+const calcH=v=>{const[a,b]=[v.ts,v.te].map(t=>{const[h,m]=t.split(':');return +h*60+ +m});let d=1;if(!v.og&&v.end&&v.end>v.date){d=0;for(let t=new Date(v.date+'T00:00'),e=new Date(v.end+'T00:00');t<=e;t.setDate(t.getDate()+1))if(t.getDay()%6)d++;d=d||1}return Math.round((b-a)/60*d*10)/10};
+const per=c=>c.ongoing?c.date+' ~ 상시':c.endDate&&c.endDate!=c.date?c.date+' ~ '+c.endDate:c.date||'',endOf=c=>c.ongoing?'9999-12-31':(c.endDate||c.date);
+const rate=l=>l.length?Math.round(l.filter(a=>a.completionStatus=='승인').length/l.length*100):0;
+const needRep=a=>{const r=repOf(a);return Cs(a.courseId).reportRequired&&(!r||['작성 중','보완 요청'].includes(r.status))};
+const bd=s=>`<span class="bd ${['승인','승인 완료'].includes(s)?'ok':s=='보완 요청'?'no':''}">${esc(s)}</span>`;
+const bar=(l,v)=>`<div style="margin:8px 0"><div class="sm">${esc(l)} · ${v}%</div><div class="bar"><i style="width:${v}%"></i></div></div>`;
+const toast=t=>{const e=$('#t');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2300)};
+const closeM=()=>$('#m').innerHTML='';
+const fv=()=>{const o={};document.querySelectorAll('#mbody [name]').forEach(e=>o[e.name]=e.type=='checkbox'?e.checked:e.value);return o};
+const er=t=>{$('#err').textContent=t;return 1};
+function modal(title,body,btns){
+ if(busy||failed||!ready){toast("서버 처리 또는 저장 상태를 확인해 주세요.");return;}
+ MB=btns.map(b=>b.f);
+ $('#m').innerHTML=`<div class="mb"><div class="md"><h3>${title}</h3><div id="mbody">${body}</div><p class="er" id="err"></p><div class="ft">${btns.map((b,i)=>`<button class="btn ${b.c||''}" onclick="MB[${i}]()">${b.l}</button>`).join('')}<button class="btn g" onclick="closeM()">닫기</button></div></div></div>`}
+const ask=(msg,f)=>modal('확인',`<p>${msg}</p>`,[{l:'확인',c:'d',f:()=>{closeM();f()}}]);
+const done=t=>{closeM();save()};
+function csv(name,rows){
+ const t='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const dl=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=name;a.click()}catch(e){}};
+ dl();
+ modal('CSV 내보내기',`<p class="sm">파일 다운로드가 되지 않으면 아래 내용을 복사해 .csv로 저장하세요. (UTF-8 BOM 적용, 엑셀에서 한글 정상 표시)</p><textarea id="ct" readonly>${esc(t.slice(1))}</textarea>`,[{l:'다시 다운로드',f:dl},{l:'복사',c:'g',f:()=>{$('#ct').select();try{document.execCommand('copy');toast('복사되었습니다.')}catch(e){}}}]);
+}
+function go(v){S.view=v;if(v=='hist'&&!isA())S.hu=S.uid;render()}
+function enter(id){S.uid=id;S.view='home';render()}
+function render(){
+ const a=$('#app');
+ if(!authenticated){gate();return}
+ const controls=`<div class="card sm">${busy?'서버 처리 중…':failed?'<button class="btn" onclick="save()">저장 재시도</button>':'<button class="btn g" onclick="conn()">새로고침</button>'}<button class="btn g" onclick="signOut()">접속 종료</button></div>`;
+ if(!S.uid||!me()){a.innerHTML=`<div class="start"><div class="logo">SKT행복날개어린이집<br>교직원 교육 관리 시스템</div><p style="font-size:18px">교사의 배움에 날개를 달다</p><p>어린이집 법정필수교육·재단 교육 등 이수 및 보고서 제출 관리</p><div class="card sm">${ST}</div>${controls}${oldData()?`<div class="card">이 브라우저에 이전에 입력한 데이터가 남아 있습니다.<br><button class="btn" onclick="importOld()">서버로 불러오기</button></div>`:''}${D.profiles.length?`<div class="card"><label>내 이름으로 입장</label><select id="who">${D.profiles.filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.position)}${p.role=='관리자'?' (관리자)':''}</option>`).join('')}</select><button class="btn" style="margin-top:8px" onclick="enter($('#who').value)">입장</button></div>`:LD.profiles?`<div class="card">서버에 데이터가 아직 없습니다.<br><button class="btn" onclick="seedDB()">시연 데이터로 시작</button></div>`:''}<div class="card sm" style="text-align:left"><b>시연용 프로그램 안내</b><br>공용 비밀번호로 보호되는 시연용 프로그램입니다. 개인별 인증은 아직 없습니다. 이름 선택은 보안 인증이 아니며 권한 보호 기능이 아닙니다. 데이터는 서버에 저장되어 이 페이지에 접근할 수 있는 모든 사람과 공유되고, 접근 권한이 있는 사람은 모든 데이터를 읽을 수 있으므로 실제 개인정보는 입력하지 마세요. 교육명은 예시이며 법정 필수교육 여부를 자동 판정하지 않습니다.</div></div>`;return}
+ const A=isA(),nav=A?[['home','홈'],['courses','교육 일정'],['comp','이수 관리'],['rep','보고서 관리'],['staff','교직원 관리'],['mycomp','내 이수 제출'],['myrep','내 보고서']]:[['home','홈'],['courses','내 교육 일정'],['comp','이수 기록 제출'],['rep','교육보고서'],['hist','나의 교육 이력']];
+ const V={home,courses,comp,rep,staff,hist,mycomp:comp,myrep:rep}[S.view]||home;
+ a.innerHTML=`<div class="top"><span class="logo">SKT행복날개어린이집</span><span class="sm">${esc(me().name)} · ${esc(me().position)} (${me().role}) <button class="btn g" onclick="S.uid=null;render()">나가기</button></span></div><div class="ban">⚠ 시연용 프로토타입 — 개인별 권한 보호 기능은 아직 없습니다. 데이터는 서버에서 공유됩니다. ${ST}</div>${controls}<div class="wrap"><nav>${nav.map(n=>`<button class="${S.view==n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('')}</nav><main>${V()}</main></div>`}
+const reset=()=>ask('모든 입력 데이터를 지우고 시연용 데이터로 되돌릴까요?',()=>{D=seed();save();toast('시연 데이터를 초기화했습니다.')});
+const cards=l=>`<div class="grid">${l.map(x=>`<div class="card"><div class="sm">${x[0]}</div><div class="num">${x[1]}</div></div>`).join('')}</div>`;
+
+function home(){
+ const As=D.assignments;
+ if(isA()){
+  const rec=[...D.courses].sort((x,y)=>y.createdAt.localeCompare(x.createdAt)).slice(0,4);
+  return `<h2>관리자 홈</h2>`+cards([['전체 교직원',D.profiles.filter(p=>p.active).length+'명'],['등록된 교육',D.courses.length+'개'],['전체 이수율',rate(As)+'%'],['이수 기록 검토 대기',As.filter(a=>a.completionStatus=='검토 대기').length+'건'],['보고서 검토 대기',D.reports.filter(r=>r.status=='검토 대기').length+'건']])+
+  `<div class="card"><h3>교육 유형별 이수율</h3>${CATS.map(c=>bar(c,rate(As.filter(a=>Cs(a.courseId).category==c)))).join('')}</div><div class="card"><h3>교육별 이수율</h3>${D.courses.map(c=>bar(c.title,rate(As.filter(a=>a.courseId==c.id)))).join('')||'교육이 없습니다.'}</div><div class="card"><h3>최근 등록된 교육</h3>${rec.map(c=>`<div>${esc(c.title)} <span class="bd">${c.category}</span> <span class="sm">${per(c)}</span></div>`).join('')}</div>`}
+ const my=As.filter(a=>a.userId==S.uid),up=my.filter(a=>endOf(Cs(a.courseId))>=today()).sort((x,y)=>Cs(x.courseId).date.localeCompare(Cs(y.courseId).date));
+ return `<h2>${esc(me().name)} 선생님, 안녕하세요</h2>`+cards([['나의 배정 교육',my.length+'건'],['이수 완료(승인)',my.filter(a=>a.completionStatus=='승인').length+'건'],['이수 기록 제출 필요',my.filter(a=>['미제출','보완 요청'].includes(a.completionStatus)&&Cs(a.courseId).date<=today()).length+'건'],['보고서 작성 필요',my.filter(needRep).length+'건']])+
+ `<div class="card"><h3>다가오는 교육 일정</h3>${up.map(a=>{const c=Cs(a.courseId);return `<div>${per(c)} · ${esc(c.title)} <span class="bd">${c.category}</span></div>`}).join('')||'예정된 교육이 없습니다.'}</div>`}
+
+function courses(){
+ const A=isA();let l=[...D.courses].sort((x,y)=>x.date.localeCompare(y.date));
+ if(!A)l=l.filter(c=>D.assignments.some(a=>a.courseId==c.id&&a.userId==S.uid));
+ l=l.filter(c=>(!S.q||c.title.includes(S.q))&&(!S.cat||c.category==S.cat));
+ return `<h2>${A?'교육 일정 관리':'내 교육 일정'}</h2><div class="row"><input placeholder="교육명 검색" value="${esc(S.q)}" oninput="S.q=this.value;render();const i=$('input');i.focus();i.setSelectionRange(99,99)"><select onchange="S.cat=this.value;render()"><option value="">전체 유형</option>${CATS.map(c=>`<option ${S.cat==c?'selected':''}>${c}</option>`).join('')}</select>${A?'<button class="btn" onclick="cform()">+ 교육 등록</button><button class="btn g" onclick="bulkMust()">법정필수교육 일괄 등록</button><button class="btn g" onclick="bulkSafe()">안전인정교육 일괄 등록</button>':''}<button class="btn g" onclick="S.cv=S.cv=='cal'?'':'cal';render()">${S.cv=='cal'?'목록으로 보기':'달력으로 보기'}</button></div>${S.cv=='cal'?calv(l):''}
+ <div class="card tw" ${S.cv=='cal'?'hidden':''}><table><tr><th>유형</th><th>교육명</th><th>교육 기간</th><th>시간</th><th>방식</th><th>기관</th><th>대상</th><th>보고서</th>${A?'<th></th>':''}</tr>${l.map(c=>`<tr><td><span class="bd">${c.category}</span></td><td>${esc(c.title)}</td><td>${per(c)}</td><td>${tm(c)}</td><td>${c.method}</td><td>${esc(c.provider)}</td><td>${D.assignments.filter(a=>a.courseId==c.id).length}명</td><td>${c.reportRequired?'필요':'불필요'}</td>${A?`<td><button class="btn g" onclick="cform('${c.id}')">수정</button><button class="btn d" onclick="cdel('${c.id}')">삭제</button></td>`:''}</tr>`).join('')||'<tr><td colspan=9>표시할 교육이 없습니다.</td></tr>'}</table></div>`}
+const cmv=d=>{const[y,m]=(S.cm||today().slice(0,7)).split('-').map(Number),t=new Date(y,m-1+d,1);S.cm=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');render()};
+function calv(l){
+ const m=S.cm||today().slice(0,7),[y,mo]=m.split('-').map(Number),A=isA(),f=new Date(y,mo-1,1).getDay(),n=new Date(y,mo,0).getDate(),D1=864e5;
+ const ev=l.map(c=>({c,s:new Date(c.date+'T00:00'),e:new Date((c.ongoing?c.date:(c.endDate||c.date))+'T00:00')})).sort((a,b)=>a.s-b.s||b.e-a.e);
+ let h='';
+ for(let w=0;w<Math.ceil((f+n)/7);w++){
+  const ws=new Date(y,mo-1,w*7-f+1),we=new Date(+ws+6*D1),lanes=[];let bars='';
+  ev.filter(x=>x.e>=ws&&x.s<=we).forEach(x=>{
+   const cs=Math.max(0,Math.round((x.s-ws)/D1)),ce=Math.min(6,Math.round((x.e-ws)/D1));
+   let k=lanes.findIndex(z=>z<cs);if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=ce;
+   bars+=`<div class="ev${x.c.category=='법정필수교육'?'':' f'}" title="${esc(x.c.title)}" style="left:calc(${cs}*100%/7 + 2px);width:calc(${ce-cs+1}*100%/7 - 4px);top:${24+k*19}px" ${A?`onclick="cform('${x.c.id}')"`:''}>${esc(x.c.title)}${x.c.ongoing?' (상시)':''}</div>`});
+  let cells='';for(let i=0;i<7;i++){const d=w*7-f+1+i,ok=d>=1&&d<=n,ds=m+'-'+String(d).padStart(2,'0');cells+=`<div${ok&&ds==today()?' style="background:var(--s)"':''}>${ok?'<b>'+d+'</b>':''}</div>`}
+  h+=`<div class="wk" style="height:${Math.max(76,30+lanes.length*19)}px"><div class="cal7">${cells}</div>${bars}</div>`}
+ return `<div class="card"><div class="row" style="align-items:center"><button class="btn g" onclick="cmv(-1)">◀</button><b style="text-align:center">${y}년 ${mo}월</b><button class="btn g" onclick="cmv(1)">▶</button></div><div class="cal7" style="height:auto;text-align:center">${['일','월','화','수','목','금','토'].map(x=>`<div><b>${x}</b></div>`).join('')}</div><div style="border:1px solid var(--b)">${h}</div><p class="sm">진한 색: 법정필수교육 · 연한 색: 그 외 교육 · 며칠에 걸친 교육은 막대 하나로 이어져 보입니다${A?' · 교육을 누르면 수정할 수 있습니다':''}</p></div>`}
+function calvOld(l){const m=S.cm||today().slice(0,7),[y,mo]=m.split('-').map(Number),f=new Date(y,mo-1,1).getDay(),n=new Date(y,mo,0).getDate(),A=isA();let h='';
+ for(let i=0;i<Math.ceil((f+n)/7)*7;i++){const d=i-f+1;if(d<1||d>n){h+='<div class="d"></div>';continue}const ds=m+'-'+String(d).padStart(2,'0');h+=`<div class="d"${ds==today()?' style="background:var(--s)"':''}><b>${d}</b>${l.filter(c=>c.ongoing?c.date==ds:c.date<=ds&&ds<=(c.endDate||c.date)).map(c=>`<div class="ev${c.category=='법정필수교육'?'':' f'}" title="${esc(c.title)}" ${A?`onclick="cform('${c.id}')"`:''}>${esc(c.title)}${c.ongoing?' (상시)':''}</div>`).join('')}</div>`}
+ return `<div class="card"><div class="row" style="align-items:center"><button class="btn g" onclick="cmv(-1)">◀</button><b style="text-align:center">${y}년 ${mo}월</b><button class="btn g" onclick="cmv(1)">▶</button></div><div class="cal">${['일','월','화','수','목','금','토'].map(x=>`<div class="d" style="min-height:0;text-align:center"><b>${x}</b></div>`).join('')}${h}</div><p class="sm">진한 색: 법정필수교육 · 연한 색: 그 외 교육${A?' · 교육을 누르면 수정할 수 있습니다':''}</p></div>`}
+const att=(a,r)=>{const o=D.assignments.filter(x=>x.courseId==a.courseId&&x.userId!=a.userId&&((r.attendees||[]).includes(x.userId)||!repOf(x)));return o.map(x=>`<label class="chk"><input type="checkbox" class="at" value="${x.userId}" ${(r.attendees||[]).includes(x.userId)?'checked':''}> ${esc(U(x.userId).name)}</label>`).join('')||'<span class="sm">같은 교육을 배정받은 다른 교직원이 없거나 이미 보고서가 있습니다.</span>'};
+const MUST=['아동학대 예방 및 신고의무자 교육','긴급복지지원 신고의무 교육','개인정보보호교육','사회적 장애인식 개선교육','성폭력예방교육','장애인학대 및 장애인 대상 성범죄 신고의무자 교육','직장내 괴롭힘 예방교육','직장내 성흭롱 예방교육','직장내 장애인 인식개선교육'];
+const bulkMust=()=>{const nw=['법정필수교육 9종'].filter(t=>!D.courses.some(c=>c.title==t));if(!nw.length)return toast('법정필수교육 9종이 이미 등록되어 있습니다.');const mk=all=>{const T=D.profiles.filter(p=>p.active&&(all||p.position!='기타교직원'));nw.forEach(t=>{const c={id:uid('c'),title:t,category:'법정필수교육',date:'2027-03-01',endDate:'2027-03-31',ongoing:false,startTime:'',endTime:'',hours:0,method:'온라인',provider:'-',reportRequired:false,createdAt:new Date().toISOString()};D.courses.push(c);T.forEach(p=>D.assignments.push({id:uid('a'),courseId:c.id,userId:p.id,completionDate:'',completedHours:'',completionStatus:'미제출',reviewComment:'',reviewedAt:''}))});closeM();save();toast(nw.length+'개 교육을 등록했습니다.')};modal('법정필수교육 일괄 등록',`<p>"법정필수교육 9종"을 2027년 3월 한 달(3/1~3/31) 기간의 교육 1건으로 등록합니다. 대상자 범위를 골라 주세요. 시간·방식은 비어 있거나 기본값이니 등록 후 수정해 주세요.</p><p class="sm">기타교직원(조리사·영양사·간호사 등)을 제외해도 교육 수정에서 개별로 추가할 수 있습니다.</p>`,[{l:'교사·원장만 (기타교직원 제외)',f:()=>mk(0)},{l:'기타교직원 포함 전체',c:'g',f:()=>mk(1)}])};
+const SAFE=['영유아 감염병 예방교육','약물오남용예방교육','영아돌연사예방교육','영유아정신건강교육','영유아 성 행동지도 및 대응방법','스마트폰 과의존예방교육','실종 및 유괴예방교육','재난대비안전교육','교통안전교육','영유아 등하원 안전교육','미세먼지 예방교육'];
+const bulkSafe=()=>{const nw=['안전인정교육 11종'].filter(t=>!D.courses.some(c=>c.title==t));if(!nw.length)return toast('안전인정교육 11종이 이미 등록되어 있습니다.');
+ const mk=all=>{const T=D.profiles.filter(p=>p.active&&(all||p.position!='기타교직원'));nw.forEach(t=>{const c={id:uid('c'),title:t,category:'안전인정교육',date:today(),endDate:'',ongoing:true,startTime:'',endTime:'',hours:0,method:'온라인',provider:'-',reportRequired:false,createdAt:new Date().toISOString()};D.courses.push(c);T.forEach(p=>D.assignments.push({id:uid('a'),courseId:c.id,userId:p.id,completionDate:'',completedHours:'',completionStatus:'미제출',reviewComment:'',reviewedAt:''}))});closeM();save();toast(nw.length+'개 교육을 등록했습니다.')};
+ modal('안전인정교육 일괄 등록',`<p>"안전인정교육 11종"을 상시교육 1건으로 등록합니다. 대상자 범위를 골라 주세요. 교육 기간·시간·방식은 기본값이니 등록 후 수정해 주세요.</p><p class="sm">기타교직원(조리사·영양사·간호사 등)을 제외해도 교육 수정에서 개별로 추가할 수 있습니다.</p>`,[{l:'교사·원장만 (기타교직원 제외)',f:()=>mk(0)},{l:'기타교직원 포함 전체',c:'g',f:()=>mk(1)}])};
+function cform(id){
+ const c=D.courses.find(x=>x.id==id)||{title:'',category:CATS[0],date:today(),startTime:'10:00',endTime:'18:00',hours:8,method:'집합',provider:'',reportRequired:true},as=D.assignments.filter(a=>a.courseId==id).map(a=>a.userId);
+ const o=(l,v)=>l.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+ modal(id?'교육 수정':'교육 등록',`<label>교육명</label><input name="title" value="${esc(c.title)}"><label>교육 유형</label><select name="category">${o(CATS,c.category)}</select><label>교육 기간 (시작일 ~ 종료일)</label><div class="row"><input type="date" name="date" value="${c.date}"><input type="date" name="end" value="${c.endDate||''}"></div><label><input type="checkbox" name="og" style="width:auto" ${c.ongoing?'checked':''}> 상시교육 (종료일 없음)</label><p class="sm">하루짜리 교육은 종료일을 비워 두세요.</p><label>교육시간 (하루 기준, 시작~종료)</label><div class="row"><input type="time" name="ts" value="${c.startTime||''}"><input type="time" name="te" value="${c.endTime||''}"></div><label>교육 방식</label><select name="method">${o(METH,c.method)}</select><label>교육기관</label><input name="provider" value="${esc(c.provider)}"><label><input type="checkbox" name="rr" style="width:auto" ${c.reportRequired?'checked':''}> 보고서 제출 필요</label><label>교육 대상자</label>${D.profiles.filter(p=>p.active||as.includes(p.id)).map(p=>`<label class="chk"><input type="checkbox" class="tg" value="${p.id}" ${as.includes(p.id)?'checked':''}> ${esc(p.name)}</label>`).join('')}`,
+ [{l:'저장',f:()=>{const v=fv(),t=[...document.querySelectorAll('.tg:checked')].map(e=>e.value);
+  if(!v.title.trim())return er('교육명을 입력해 주세요.');if(!v.date)return er('교육 시작일을 선택해 주세요.');if(v.end&&!v.og&&v.end<v.date)return er('종료일은 시작일보다 빠를 수 없습니다.');if(!v.ts||!v.te||v.te<=v.ts)return er('교육 시작·종료 시간을 올바르게 입력해 주세요. (종료는 시작보다 늦어야 합니다)');if(!v.provider.trim())return er('교육기관을 입력해 주세요.');if(!t.length)return er('교육 대상자를 한 명 이상 선택해 주세요.');
+  const lock=as.filter(u=>!t.includes(u)&&D.assignments.find(a=>a.courseId==id&&a.userId==u).completionStatus!='미제출');if(lock.length)return er('이수 기록이 제출된 대상자는 해제할 수 없습니다: '+lock.map(u=>U(u).name).join(', '));
+  let cc=D.courses.find(x=>x.id==id);if(!cc){cc={id:uid('c'),createdAt:new Date().toISOString()};D.courses.push(cc)}
+  Object.assign(cc,{title:v.title.trim(),category:v.category,date:v.date,endDate:v.og?'':v.end,ongoing:v.og,startTime:v.ts,endTime:v.te,hours:calcH(v),method:v.method,provider:v.provider.trim(),reportRequired:v.rr});
+  const gone=D.assignments.filter(a=>a.courseId==cc.id&&!t.includes(a.userId)).map(a=>a.id);
+  D.assignments=D.assignments.filter(a=>!gone.includes(a.id));D.reports=D.reports.filter(r=>!gone.includes(r.assignmentId));
+  t.forEach(u=>{if(!D.assignments.some(a=>a.courseId==cc.id&&a.userId==u))D.assignments.push({id:uid('a'),courseId:cc.id,userId:u,completionDate:'',completedHours:'',completionStatus:'미제출',reviewComment:'',reviewedAt:''})});
+  done('교육이 저장되었습니다.')}}])}
+const cdel=id=>ask('이 교육을 삭제하면 배정·이수 기록·보고서도 함께 삭제됩니다. 삭제할까요?',()=>{const g=D.assignments.filter(a=>a.courseId==id).map(a=>a.id);D.assignments=D.assignments.filter(a=>a.courseId!=id);D.reports=D.reports.filter(r=>!g.includes(r.assignmentId));D.courses=D.courses.filter(c=>c.id!=id);save();toast('삭제되었습니다.')});
+
+function comp(){
+ if(!isA()||S.view=='mycomp'){const my=D.assignments.filter(a=>a.userId==S.uid);
+  return `<h2>이수 기록 제출</h2><div class="card tw"><table><tr><th>교육</th><th>유형</th><th>교육일</th><th>이수 상태</th><th>제출 내용</th><th></th></tr>${my.map(a=>{const c=Cs(a.courseId);return `<tr><td>${esc(c.title)}</td><td>${c.category||''}</td><td>${per(c)}</td><td>${bd(a.completionStatus)}</td><td>${a.completionDate?a.completionDate+' / '+a.completedHours+'h':'-'}${a.certImg?`<div><button class="btn g" onclick="cview('${a.id}')">이수증 보기</button></div>`:''}${a.reviewComment?`<div class="sm" style="color:var(--w)">${esc(a.reviewComment)}</div>`:''}</td><td>${['미제출','보완 요청'].includes(a.completionStatus)?`<button class="btn" onclick="cs('${a.id}')">${a.completionStatus=='미제출'?'제출':'재제출'}</button>`:''}</td></tr>`}).join('')||'<tr><td colspan=6>배정된 교육이 없습니다.</td></tr>'}</table></div>`}
+ const pend=D.assignments.filter(a=>a.completionStatus=='검토 대기');
+ return `<h2>교육 이수 관리</h2><div class="card"><h3>이수 기록 검토 대기 (${pend.length})</h3><div class="tw"><table>${pend.map(a=>`<tr><td>${esc(U(a.userId).name)}</td><td>${esc(Cs(a.courseId).title)}</td><td>${a.completionDate} / ${a.completedHours}h${a.certImg?`<div><button class="btn g" onclick="cview('${a.id}')">이수증 보기</button></div>`:'<div class="sm">이수증 미첨부</div>'}</td><td><button class="btn" onclick="crev('${a.id}',1)">승인</button><button class="btn d" onclick="crev('${a.id}',0)">보완 요청</button></td></tr>`).join('')||'<tr><td>검토 대기 중인 기록이 없습니다.</td></tr>'}</table></div></div>
+ <div class="card"><h3>교육별 이수 현황 <button class="btn g" onclick="csv('이수현황.csv',[['교육명','유형','교직원','반','이수상태','이수일','이수시간','보고서상태'],...D.assignments.map(a=>{const r=repOf(a),c=Cs(a.courseId);return [c.title,c.category,U(a.userId).name,U(a.userId).classroom,a.completionStatus,a.completionDate,a.completedHours,Cs(a.courseId).reportRequired?(r?r.status:'미작성'):'불필요']})])">CSV</button></h3><div class="tw"><table><tr><th>교육</th><th>유형</th><th>대상</th><th>승인</th><th>이수율</th><th>미이수자</th></tr>${D.courses.map(c=>{const l=D.assignments.filter(a=>a.courseId==c.id);return `<tr><td>${esc(c.title)}</td><td>${c.category}</td><td>${l.length}</td><td>${l.filter(a=>a.completionStatus=='승인').length}</td><td>${rate(l)}%</td><td>${l.filter(a=>a.completionStatus!='승인').map(a=>esc(U(a.userId).name)).join(', ')||'-'}</td></tr>`}).join('')}</table></div></div>`}
+let CI='';const cimg=i=>{const f=i.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);let q=.6;do{CI=cv.toDataURL('image/jpeg',q);q-=.1}while(CI.length>230000&&q>.25);const p=$('#cp');p.src=CI;p.hidden=false};im.onerror=()=>er('이미지 파일을 읽을 수 없습니다.');im.src=rd.result};rd.readAsDataURL(f)};
+const cview=id=>{const a=D.assignments.find(x=>x.id==id);modal('이수증 — '+esc(U(a.userId).name),`<img src="${a.certImg}" style="max-width:100%">`,[])};
+const cs=id=>{const a=D.assignments.find(x=>x.id==id),c=Cs(a.courseId);CI=a.certImg||'';modal('이수 기록 제출 — '+esc(c.title),`<label>이수 날짜</label><input type="date" name="d" value="${a.completionDate||c.date}"><label>이수 시간(시간)</label><input type="number" step="0.5" name="h" value="${a.completedHours||c.hours}"><p class="sm">이수증 첨부는 별도 연동 예정입니다.</p>`,[{l:'제출',f:()=>{const v=fv();if(!v.d)return er('이수 날짜를 입력해 주세요.');if(!(+v.h>0))return er('이수 시간을 입력해 주세요.');Object.assign(a,{completionDate:v.d,completedHours:+v.h,completionStatus:'검토 대기',reviewComment:''});done('이수 기록을 제출했습니다.')}}])};
+const crev=(id,ok)=>{const a=D.assignments.find(x=>x.id==id);const fin=(c)=>{Object.assign(a,{completionStatus:ok?'승인':'보완 요청',reviewComment:c,reviewedAt:new Date().toISOString()});done(ok?'이수를 승인했습니다.':'보완을 요청했습니다.')};
+ if(ok)return fin('');modal('보완 요청 사유',`<textarea name="c"></textarea>`,[{l:'요청 보내기',f:()=>{const c=fv().c.trim();if(!c)return er('보완 요청 사유를 입력해 주세요.');fin(c)}}])};
+
+function rep(){
+ if(!isA()||S.view=='myrep'){const my=D.assignments.filter(a=>a.userId==S.uid&&Cs(a.courseId).reportRequired);
+  return `<h2>교육보고서</h2><div class="card tw"><table><tr><th>교육</th><th>보고서 상태</th><th>검토 의견</th><th></th></tr>${my.map(a=>{const r=repOf(a),s=r?r.status:'미작성';return `<tr><td>${esc(Cs(a.courseId).title)}${r&&r.userId!=S.uid?`<div class="sm">${esc(U(r.userId).name)} 선생님이 공동 작성</div>`:r&&r.attendees&&r.attendees.length?`<div class="sm">공동 참석: ${esc(r.attendees.map(u=>U(u).name).join(', '))}</div>`:''}</td><td>${bd(s)}</td><td>${esc(r?.reviewComment||'')}</td><td>${!r||(r.userId==S.uid&&['작성 중','보완 요청'].includes(s))?`<button class="btn" onclick="rform('${a.id}')">${r?'수정':'작성'}</button>`:`<button class="btn g" onclick="rview('${r.id}')">보기</button>`}</td></tr>`}).join('')||'<tr><td colspan=4>보고서 제출이 필요한 교육이 없습니다.</td></tr>'}</table></div>`}
+ const l=D.reports.filter(r=>!S.rf||r.status==S.rf);
+ return `<h2>교육보고서 관리</h2><div class="row"><select onchange="S.rf=this.value;render()"><option value="">전체 상태</option>${['작성 중','검토 대기','승인 완료','보완 요청'].map(s=>`<option ${S.rf==s?'selected':''}>${s}</option>`).join('')}</select></div><div class="card tw"><table><tr><th>교직원</th><th>교육</th><th>상태</th><th>제출일</th><th></th></tr>${l.map(r=>{const a=D.assignments.find(x=>x.id==r.assignmentId)||{};return `<tr><td>${esc(who(r))}</td><td>${esc(Cs(a.courseId).title)}</td><td>${bd(r.status)}</td><td>${r.submittedAt||'-'}</td><td><button class="btn g" onclick="rview('${r.id}')">${r.status=='검토 대기'?'검토':'보기'}</button></td></tr>`}).join('')||'<tr><td colspan=5>보고서가 없습니다.</td></tr>'}</table></div>`}
+function rform(aid){
+ const a=D.assignments.find(x=>x.id==aid),r=repOf(a)||{content:'',learning:'',applicationPlan:''};
+ modal('교육보고서 — '+esc(Cs(a.courseId).title),(r.reviewComment?`<p class="er">보완 요청: ${esc(r.reviewComment)}</p>`:'')+`<label>교육명</label><select disabled><option>${esc(Cs(a.courseId).title)}</option></select><label>주요 교육 내용</label><textarea name="content">${esc(r.content)}</textarea><label>새롭게 알게 된 점</label><textarea name="learning">${esc(r.learning)}</textarea><label>보육현장 적용 계획</label><textarea name="applicationPlan">${esc(r.applicationPlan)}</textarea><label>함께 참석한 교직원 (체크하면 이 보고서 한 장으로 함께 제출됩니다)</label>${att(a,r)}`,
+ [{l:'임시저장',c:'g',f:()=>sv(a,fv(),0)},{l:'제출',f:()=>sv(a,fv(),1)}])}
+function sv(a,v,sub){
+ if(sub&&(!v.content.trim()||!v.learning.trim()||!v.applicationPlan.trim()))return er('세 항목을 모두 입력해야 제출할 수 있습니다. 임시저장은 일부만 작성해도 가능합니다.');
+ if(!sub&&!v.content.trim()&&!v.learning.trim()&&!v.applicationPlan.trim())return er('저장할 내용을 입력해 주세요.');
+ let r=repOf(a);if(!r){r={id:uid('r'),assignmentId:a.id,userId:a.userId,reviewComment:'',reviewedAt:''};D.reports.push(r)}
+ Object.assign(r,{content:v.content,learning:v.learning,applicationPlan:v.applicationPlan,attendees:[...document.querySelectorAll('.at:checked')].map(e=>e.value),status:sub?'검토 대기':'작성 중'});if(sub){r.submittedAt=today();r.reviewComment=''}
+ done(sub?'보고서를 제출했습니다.':'임시저장했습니다.')}
+function rview(id){
+ const r=D.reports.find(x=>x.id==id),A=isA(),w=r.status=='검토 대기'&&A,a=D.assignments.find(x=>x.id==r.assignmentId)||{};
+ const f=(l,t)=>`<label>${l}</label><div class="card" style="white-space:pre-wrap;margin:0">${esc(t)||'-'}</div>`;
+ modal(esc(Cs(a.courseId).title)+' · '+esc(who(r)),f('주요 교육 내용',r.content)+f('새롭게 알게 된 점',r.learning)+f('보육현장 적용 계획',r.applicationPlan)+(w?'<label>보완 요청 사유 (보완 요청 시 필수)</label><textarea name="c"></textarea>':''),
+ w?[{l:'승인',f:()=>{Object.assign(r,{status:'승인 완료',reviewComment:'',reviewedAt:new Date().toISOString()});done('보고서를 승인했습니다.')}},{l:'보완 요청',c:'d',f:()=>{const c=fv().c.trim();if(!c)return er('보완 요청 사유를 입력해 주세요.');Object.assign(r,{status:'보완 요청',reviewComment:c,reviewedAt:new Date().toISOString()});done('보완을 요청했습니다.')}}]:[])}
+
+function sorted(){const k=S.sk,d=S.sd||1,v=p=>k=='rate'?rate(D.assignments.filter(a=>a.userId==p.id)):k=='position'?POS.indexOf(p.position):k=='active'?(p.active?0:1):p[k]||'';return k?[...D.profiles].sort((x,y)=>{const a=v(x),b=v(y);return (typeof a=='number'?a-b:String(a).localeCompare(String(b),'ko',{numeric:true}))*d}):D.profiles}
+const srt=k=>{S.sd=S.sk==k?-S.sd:1;S.sk=k;render()};
+function staff(){
+ return `<h2>교직원 관리</h2><div class="row"><button class="btn" onclick="pform()">+ 교직원 등록</button></div><div class="card tw"><table><tr><th>번호</th>${[['name','이름'],['position','직책'],['empNo','사번'],['classroom','반'],['active','상태'],['rate','이수']].map(h=>`<th style="cursor:pointer" onclick="srt('${h[0]}')">${h[1]}${S.sk==h[0]?(S.sd>0?' ▲':' ▼'):' ⇅'}</th>`).join('')}<th>보고서</th><th></th></tr>${sorted().map((p,i)=>{const l=D.assignments.filter(a=>a.userId==p.id),rp=l.filter(a=>Cs(a.courseId).reportRequired);return `<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(p.position)}</td><td>${esc(p.empNo||'-')}</td><td>${esc(p.classroom)}</td><td>${p.active?'재직':'비활성'}</td><td>${l.filter(a=>a.completionStatus=='승인').length}/${l.length} (${rate(l)}%)</td><td>${rp.filter(a=>repOf(a)?.status=='승인 완료').length}/${rp.length}</td><td><button class="btn g" onclick="S.hu='${p.id}';go('hist')">이력</button><button class="btn g" onclick="pform('${p.id}')">수정</button><button class="btn d" onclick="pdel('${p.id}')">삭제</button></td></tr>`}).join('')}</table></div>`}
+const pdel=id=>{const p=D.profiles.find(x=>x.id==id);if(id==S.uid)return toast('로그인한 본인은 삭제할 수 없습니다.');if(p.role=='관리자'&&D.profiles.filter(x=>x.role=='관리자').length<2)return toast('관리자는 최소 1명이 필요합니다.');ask(`${esc(p.name)} 선생님을 삭제하면 배정된 교육, 이수 기록, 작성한 보고서도 함께 삭제됩니다. 퇴직 처리만 하려면 수정에서 "재직 중" 체크를 해제하세요. 삭제할까요?`,()=>{const g=D.assignments.filter(a=>a.userId==id).map(a=>a.id);D.reports=D.reports.filter(r=>r.userId!=id&&!g.includes(r.assignmentId));D.reports.forEach(r=>{if(r.attendees)r.attendees=r.attendees.filter(u=>u!=id)});D.assignments=D.assignments.filter(a=>a.userId!=id);D.profiles=D.profiles.filter(x=>x.id!=id);save();toast('삭제되었습니다.')})};
+function pform(id){
+ const p=D.profiles.find(x=>x.id==id)||{name:'',classroom:'',position:'보육교사',role:'교직원',active:true};
+ modal(id?'교직원 수정':'교직원 등록',`<label>이름</label><input name="name" value="${esc(p.name)}"><label>직책</label><select name="position">${(POS.includes(p.position)?POS:[...POS,p.position]).map(x=>`<option ${x==p.position?'selected':''}>${esc(x)}</option>`).join('')}</select><label>사번</label><input name="empNo" value="${esc(p.empNo||'')}"><label>소속 반</label><input name="classroom" value="${esc(p.classroom)}"><label>역할</label><select name="role"><option ${p.role=='교직원'?'selected':''}>교직원</option><option ${p.role=='관리자'?'selected':''}>관리자</option></select><label><input type="checkbox" name="active" style="width:auto" ${p.active?'checked':''}> 재직 중</label>`,
+ [{l:'저장',f:()=>{const v=fv();if(!v.name.trim()||!v.classroom.trim()||!v.position.trim())return er('이름, 소속 반, 직책을 모두 입력해 주세요.');
+  if(id&&p.role=='관리자'&&v.role!='관리자'&&D.profiles.filter(x=>x.role=='관리자').length<2)return er('관리자는 최소 1명이 필요합니다.');
+  if(v.empNo.trim()&&D.profiles.some(x=>x.id!=id&&x.empNo==v.empNo.trim()))return er('이미 사용 중인 사번입니다.');let q=D.profiles.find(x=>x.id==id);if(!q){q={id:uid('p')};D.profiles.push(q)}
+  Object.assign(q,{name:v.name.trim(),classroom:v.classroom.trim(),position:v.position.trim(),empNo:v.empNo.trim(),role:v.role,active:v.active});done('교직원 정보를 저장했습니다.')}}])}
+function hist(){
+ const p=U(S.hu||S.uid),id=p.id,A=isA(),all=D.assignments.filter(a=>a.userId==id),ys=[...new Set(all.map(a=>Cs(a.courseId).date?.slice(0,4)))].sort().reverse();
+ const l=all.filter(a=>!S.hy||Cs(a.courseId).date?.slice(0,4)==S.hy).sort((x,y)=>Cs(y.courseId).date.localeCompare(Cs(x.courseId).date));
+ return `<h2>${esc(p.name)} 교육 이력</h2><div class="row">${A?'<button class="btn g" onclick="go(\'staff\')">← 교직원 목록</button>':''}<select onchange="S.hy=this.value;render()"><option value="">전체 연도</option>${ys.map(y=>`<option ${S.hy==y?'selected':''}>${y}</option>`).join('')}</select><button class="btn" onclick="csv('${esc(p.name)}_교육이력.csv',[['교육명','유형','교육일','이수일','이수시간','이수상태','보고서상태'],...hl()])">CSV 다운로드</button></div><div class="card tw"><table><tr><th>교육</th><th>유형</th><th>교육일</th><th>이수시간</th><th>이수 상태</th><th>보고서</th></tr>${l.map(a=>{const c=Cs(a.courseId),r=repOf(a);return `<tr><td>${esc(c.title)}</td><td>${c.category}</td><td>${per(c)}</td><td>${a.completedHours||'-'}</td><td>${bd(a.completionStatus)}</td><td>${c.reportRequired?bd(r?r.status:'미작성'):'불필요'}</td></tr>`}).join('')||'<tr><td colspan=6>교육 이력이 없습니다.</td></tr>'}</table></div>`}
+const hl=()=>D.assignments.filter(a=>a.userId==(S.hu||S.uid)&&(!S.hy||Cs(a.courseId).date?.slice(0,4)==S.hy)).map(a=>{const c=Cs(a.courseId),r=repOf(a);return [c.title,c.category,c.date,a.completionDate,a.completedHours,a.completionStatus,c.reportRequired?(r?r.status:'미작성'):'불필요']});
+boot();
+</script></body></html>
